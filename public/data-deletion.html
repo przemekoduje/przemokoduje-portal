@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usunięcie danych użytkownika (User Data Deletion) — przemokoduje.com</title>
+  <meta name="description" content="Instrukcja trwałego usunięcia konta i danych użytkownika w aplikacjach przemokoduje.com (Speakling, KeepGoals, AgentOS)." />
+  <link rel="icon" type="image/png" href="/przemokoduje-favicon.png?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #005BBF;
+      --surface: #F4F6FA;
+      --surface-card: #FFFFFF;
+      --surface-low: #F8F9FD;
+      --on-surface: #191C23;
+      --on-surface-variant: #44474F;
+      --outline-variant: #DADCE0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: "Commissioner", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 0 24px;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; }
+    .brand-wordmark { height: 36px; width: auto; display: block; mix-blend-mode: multiply; }
+    .back-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+    .back-link:hover { color: var(--primary); border-color: var(--primary); }
+    main { max-width: 860px; margin: 36px auto 64px; padding: 0 24px; }
+    .card {
+      background: var(--surface-card);
+      border: 1px solid rgba(218, 220, 224, 0.75);
+      border-radius: 24px;
+      padding: 40px;
+    }
+    h1 {
+      font-family: "Red Hat Display", sans-serif;
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .meta { font-size: 13px; color: var(--on-surface-variant); margin-bottom: 28px; }
+    h2 {
+      font-family: "Red Hat Display", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      margin-top: 26px;
+      margin-bottom: 10px;
+    }
+    p, li { font-size: 14.5px; color: var(--on-surface-variant); margin-bottom: 10px; }
+    ol, ul { padding-left: 22px; margin-bottom: 12px; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .box {
+      background: var(--surface-low);
+      border: 1px solid rgba(218, 220, 224, 0.75);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 24px 20px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand-link" aria-label="przemokoduje — Strona główna">
+        <img src="/przemokoduje-wordmark.jpg?v=2" alt="przemokoduje" class="brand-wordmark" />
+      </a>
+      <a href="/" class="back-link">← Strona główna</a>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <h1>Usunięcie danych użytkownika / User Data Deletion</h1>
+      <p class="meta">Dotyczy aplikacji: Speakling, KeepGoals, AgentOS (przemokoduje.com)</p>
+
+      <p>
+        Jeśli założyłeś konto w którejkolwiek z aplikacji ekosystemu <strong>przemokoduje.com</strong>
+        (w tym za pomocą logowania <strong>Facebook</strong>, <strong>Google</strong> lub <strong>LinkedIn</strong>),
+        możesz w każdej chwili zażądać trwałego usunięcia swojego konta i powiązanych danych.
+      </p>
+
+      <h2>Jak usunąć swoje dane / How to Request Data Deletion</h2>
+      <div class="box">
+        <ol style="margin-bottom: 0;">
+          <li>
+            Wyślij wiadomość e-mail na adres
+            <a href="mailto:kontakt@przemokoduje.com?subject=Usuni%C4%99cie%20danych%20u%C5%BCytkownika"><strong>kontakt@przemokoduje.com</strong></a>
+            z tematem <strong>„Usunięcie danych użytkownika”</strong> (lub <em>„User Data Deletion Request”</em>).
+          </li>
+          <li>
+            W treści podaj adres e-mail użyty podczas logowania oraz nazwy aplikacji, których dotyczy usunięcie
+            (<strong>Speakling</strong>, <strong>KeepGoals</strong>, <strong>AgentOS</strong> lub <strong>wszystkie</strong>).
+          </li>
+          <li>
+            Twoje konto w Firebase Authentication, zapisane dokumenty w Firestore oraz załączniki w Cloud Storage
+            zostaną trwale usunięte niezwłocznie — nie później niż w ciągu <strong>14 dni</strong> od otrzymania zgłoszenia,
+            o czym otrzymasz potwierdzenie mailowe.
+          </li>
+        </ol>
+      </div>
+
+      <h2>Cofnięcie dostępu w ustawieniach Facebooka (Meta)</h2>
+      <p>Dodatkowo możesz w dowolnym momencie odłączyć aplikację <strong>przemokoduje</strong> bezpośrednio na swoim koncie Facebook:</p>
+      <ol>
+        <li>Przejdź do <strong>Ustawienia i prywatność → Ustawienia → Aplikacje i witryny</strong> na Facebooku.</li>
+        <li>Znajdź aplikację <strong>przemokoduje</strong> na liście aktywnych aplikacji.</li>
+        <li>Kliknij <strong>Usuń</strong> (<em>Remove</em>), aby natychmiast cofnąć uprawnienia dostępu.</li>
+      </ol>
+
+      <p style="margin-top: 24px;">
+        Zobacz również naszą <a href="/privacy.html">Politykę Prywatności</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>
