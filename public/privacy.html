@@ -114,6 +114,41 @@
       padding: 18px 20px;
       margin: 20px 0;
     }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid rgba(218, 220, 224, 0.8);
+      border-radius: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--surface-card);
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(218, 220, 224, 0.6);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.01em;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--surface-low);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--on-surface);
+    }
     @media (max-width: 640px) {
       .card { padding: 24px 20px; }
       h1 { font-size: 24px; }
@@ -169,10 +204,77 @@
       <h2>4. Infrastruktura i odbiorcy danych / Infrastructure &amp; Processors</h2>
       <p>
         Dane przechowywane są w infrastrukturze <strong>Google Cloud Platform / Firebase</strong> (Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Run).
+        W przypadku płatnych planów w Speakling płatności obsługuje <strong>Stripe</strong>.
         Nie sprzedajemy danych osobowych podmiotom trzecim ani nie wykorzystujemy ich do zewnętrznego profilowania reklamowego.
       </p>
 
-      <h2>5. Prawa użytkownika i usuwanie danych / Your Rights &amp; Data Deletion</h2>
+      <h2 id="cookies">5. Pliki cookies i pamięć przeglądarki / Cookies &amp; Browser Storage</h2>
+      <p>
+        Ekosystem <strong>przemokoduje.com</strong> korzysta obecnie wyłącznie z <strong>niezbędnych technicznych plików cookies oraz pamięci przeglądarki</strong> (<code>localStorage</code> / <code>IndexedDB</code>), wymaganych do prawidłowego działania logowania, utrzymania sesji, płatności i podstawowych ustawień interfejsu.
+        Nie uruchamiamy zewnętrznych trackerów reklamowych ani skryptów profilujących.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aplikacja / Dostawca</th>
+              <th>Nazwa / Mechanizm</th>
+              <th>Cel</th>
+              <th>Rodzaj</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cały ekosystem</strong><br />(<code>.przemokoduje.com</code>)</td>
+              <td><code>pk_cookie_notice</code>, <code>localStorage</code></td>
+              <td>Zapamiętanie zamknięcia paska informacyjnego o cookies w całym ekosystemie</td>
+              <td>Techniczny (niezbędny)</td>
+            </tr>
+            <tr>
+              <td><strong>AgentOS</strong><br />(<code>agent.przemokoduje.com</code>)</td>
+              <td><code>__session</code> (cookie <code>HttpOnly</code>) + Firebase Auth</td>
+              <td>Utrzymanie bezpiecznej sesji zalogowanego użytkownika oraz autoryzacja zapytań</td>
+              <td>Techniczny (niezbędny)</td>
+            </tr>
+            <tr>
+              <td><strong>KeepGoals</strong><br />(<code>/keepgoals</code>)</td>
+              <td>Firebase Auth (<code>IndexedDB</code> / <code>localStorage</code>)</td>
+              <td>Utrzymanie sesji logowania oraz zapamiętanie preferencji widoku (np. stan menu)</td>
+              <td>Techniczny (niezbędny)</td>
+            </tr>
+            <tr>
+              <td><strong>Speakling</strong><br />(<code>/speakling</code>)</td>
+              <td><code>localStorage</code> (<code>buddy_user</code>, ustawienia), Firebase Auth</td>
+              <td>Utrzymanie sesji, dziennego postępu nauki oraz stanu interfejsu</td>
+              <td>Techniczny (niezbędny)</td>
+            </tr>
+            <tr>
+              <td><strong>Stripe</strong> (płatności w Speakling)</td>
+              <td>Cookies techniczne Stripe (np. <code>__stripe_mid</code>, <code>__stripe_sid</code>)</td>
+              <td>Bezpieczna obsługa płatności i ochrona przed nadużyciami (anti-fraud) — ładowane przy otwarciu płatności</td>
+              <td>Techniczny (niezbędny do płatności)</td>
+            </tr>
+            <tr>
+              <td><strong>YouTube</strong> (Media Buddy w Speakling)</td>
+              <td>Odtwarzacz <code>youtube-nocookie.com</code></td>
+              <td>Odtwarzanie materiałów wideo w trybie rozszerzonej prywatności (bez zbędnego śledzenia przed uruchomieniem wideo)</td>
+              <td>Funkcjonalny (na żądanie)</td>
+            </tr>
+            <tr>
+              <td><strong>Logowanie OAuth</strong><br />(Google, Facebook / Meta, LinkedIn)</td>
+              <td>Cookies dostawcy w oknie logowania</td>
+              <td>Przeprowadzenie procesu uwierzytelniania po kliknięciu przycisku logowania przez użytkownika</td>
+              <td>Techniczny (na żądanie)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Możesz w dowolnym momencie ograniczyć lub usunąć pliki cookies i dane witryny w ustawieniach swojej przeglądarki (pamiętaj jednak, że zablokowanie niezbędnych cookies sesyjnych uniemożliwi zalogowanie).
+        Jeżeli w przyszłości wdrożymy opcjonalne narzędzia analityczne lub marketingowe, przed ich uruchomieniem wyświetlimy pełny panel zarządzania zgodami.
+      </p>
+
+      <h2>6. Prawa użytkownika i usuwanie danych / Your Rights &amp; Data Deletion</h2>
       <div class="highlight-box">
         <p style="margin-bottom: 6px;">
           Masz prawo dostępu do swoich danych, ich sprostowania, ograniczenia przetwarzania, przeniesienia oraz żądania
@@ -184,7 +286,7 @@
         </p>
       </div>
 
-      <h2>6. Kontakt / Contact</h2>
+      <h2>7. Kontakt / Contact</h2>
       <p>
         W przypadku pytań dotyczących prywatności lub bezpieczeństwa danych napisz na adres:
         <a href="mailto:kontakt@przemokoduje.com">kontakt@przemokoduje.com</a>.

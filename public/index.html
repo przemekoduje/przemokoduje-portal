@@ -341,6 +341,76 @@
         padding: 24px;
       }
     }
+
+    /* Discreet Cookie Notice Bar */
+    .cookie-notice {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      width: calc(100% - 32px);
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(218, 220, 224, 0.9);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    .cookie-notice.is-visible {
+      display: flex;
+    }
+
+    .cookie-notice-text a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .cookie-notice-text a:hover {
+      text-decoration: underline;
+    }
+
+    .cookie-notice-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: background-color var(--ease-state);
+    }
+
+    .cookie-notice-btn:hover {
+      background: #004A99;
+    }
+
+    @media (max-width: 600px) {
+      .cookie-notice {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+      .cookie-notice-btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -445,13 +515,22 @@
       </section>
 
       <footer style="margin-top: 40px; text-align: center; font-size: 12px; color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
-        <a href="/privacy.html" style="color: inherit; text-decoration: none;">Polityka prywatności</a>
+        <a href="/privacy.html" style="color: inherit; text-decoration: none;">Polityka prywatności i cookies</a>
         <span aria-hidden="true">·</span>
         <a href="/data-deletion.html" style="color: inherit; text-decoration: none;">Usunięcie danych</a>
       </footer>
 
     </main>
   </div>
+
+  <!-- Discreet Cookie Notice -->
+  <aside id="pk-cookie-notice" class="cookie-notice" role="region" aria-label="Informacja o plikach cookies">
+    <div class="cookie-notice-text">
+      Korzystamy z niezbędnych plików cookies i pamięci przeglądarki (logowanie, sesja, płatności), aby aplikacje działały poprawnie.
+      <a href="/privacy.html#cookies">Polityka prywatności i cookies</a>
+    </div>
+    <button type="button" id="pk-cookie-accept" class="cookie-notice-btn">Rozumiem</button>
+  </aside>
 
   <script>
     (function() {
@@ -464,6 +543,44 @@
         if (speaklingBtn) {
           speaklingBtn.setAttribute('href', '/speakling/mobile/');
         }
+      }
+
+      // Shared discreet cookie notice across *.przemokoduje.com
+      var noticeEl = document.getElementById('pk-cookie-notice');
+      var acceptBtn = document.getElementById('pk-cookie-accept');
+      var storageKey = 'przemokoduje_cookie_notice_v1';
+      var cookieName = 'pk_cookie_notice';
+
+      function hasAccepted() {
+        try {
+          if (document.cookie.indexOf(cookieName + '=1') !== -1) return true;
+        } catch (e) {}
+        try {
+          if (window.localStorage && localStorage.getItem(storageKey) === 'accepted') return true;
+        } catch (e) {}
+        return false;
+      }
+
+      function markAccepted() {
+        try {
+          var isProd = /(^|\.)przemokoduje\.com$/i.test(window.location.hostname);
+          var cookieStr = cookieName + '=1; Path=/; Max-Age=31536000; SameSite=Lax';
+          if (isProd) cookieStr += '; Domain=.przemokoduje.com; Secure';
+          document.cookie = cookieStr;
+        } catch (e) {}
+        try {
+          if (window.localStorage) localStorage.setItem(storageKey, 'accepted');
+        } catch (e) {}
+      }
+
+      if (noticeEl && !hasAccepted()) {
+        noticeEl.classList.add('is-visible');
+      }
+      if (acceptBtn && noticeEl) {
+        acceptBtn.addEventListener('click', function() {
+          markAccepted();
+          noticeEl.classList.remove('is-visible');
+        });
       }
     })();
   </script>
