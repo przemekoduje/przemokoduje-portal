@@ -567,8 +567,8 @@
           </div>
         </a>
 
-        <!-- Tile 3: AgentOS (Coming Soon / Inactive) -->
-        <div class="app-tile app-tile-coming-soon" role="article" aria-disabled="true" aria-label="AgentOS — Niebawem">
+        <!-- Tile 3: AgentOS (Coming Soon / Inactive for public, unlocked for admin session) -->
+        <div id="agentos-tile" class="app-tile app-tile-coming-soon" role="article" aria-disabled="true" aria-label="AgentOS — Niebawem">
           <div class="tile-top">
             <div class="tile-meta">
               <span class="tile-icon">
@@ -627,6 +627,41 @@
           speaklingBtn.setAttribute('href', '/speakling/mobile/');
         }
       }
+
+      // Admin-only unlock for AgentOS tile via .przemokoduje.com session flag cookie (pk_admin_ui=1)
+      try {
+        var isAdminUi = document.cookie.split(';').some(function(c) {
+          return c.trim() === 'pk_admin_ui=1';
+        });
+        var agentTile = document.getElementById('agentos-tile');
+        if (isAdminUi && agentTile) {
+          var activeLink = document.createElement('a');
+          activeLink.id = 'agentos-tile';
+          activeLink.href = 'https://agent.przemokoduje.com';
+          activeLink.className = 'app-tile';
+          activeLink.innerHTML =
+            '<div class="tile-top">' +
+              '<div class="tile-meta">' +
+                '<span class="tile-icon">' +
+                  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" width="40" height="26" fill="none" aria-hidden="true">' +
+                    '<rect width="56" height="36" rx="10" fill="#0B0D11" />' +
+                    '<text x="28" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="\'Red Hat Display\', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="20" letter-spacing="-0.6">OS</text>' +
+                  '</svg>' +
+                '</span>' +
+                '<span class="version-pill version-pill-primary">ADMIN · v1.0</span>' +
+              '</div>' +
+              '<div class="tile-copy">' +
+                '<h2 class="headline-md">AgentOS</h2>' +
+                '<p class="body-md">Platforma AI &amp; CRM dla nieruchomości</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="tile-footer">' +
+              '<span class="label-lg">Otwórz (Admin)</span>' +
+              '<span class="material-symbols-outlined tile-arrow" aria-hidden="true">arrow_forward</span>' +
+            '</div>';
+          agentTile.parentNode.replaceChild(activeLink, agentTile);
+        }
+      } catch (e) {}
 
       // Shared discreet cookie notice across *.przemokoduje.com
       var noticeEl = document.getElementById('pk-cookie-notice');
