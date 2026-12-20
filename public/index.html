@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>przemokoduje — Aplikacje</title>
+  <meta name="description" content="Ekosystem aplikacji AI od przemokoduje.com: Speakling, KeepGoals oraz AgentOS." />
+  <link rel="icon" type="image/png" href="/przemokoduje-favicon.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="/przemokoduje-favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/przemokoduje-favicon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #005BBF;
+      --on-primary: #FFFFFF;
+      --primary-container: #E8F0FE;
+      --on-primary-container: #003A75;
+      --secondary: #475E8C;
+      --secondary-container: #EDF0FF;
+      --on-secondary-container: #1D3562;
+      --success: #137333;
+      --success-container: #E6F4EA;
+      --on-success-container: #0D652D;
+      --surface: #F4F6FA;
+      --surface-container-lowest: #FFFFFF;
+      --surface-container-low: #F8F9FD;
+      --surface-container: #ECEDF7;
+      --on-surface: #191C23;
+      --on-surface-variant: #44474F;
+      --outline-variant: #DADCE0;
+
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+
+      --font-headline: "Red Hat Display", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Commissioner", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-state: 120ms ease-out;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background-color: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+    }
+
+    /* Minimal Sticky Hairline-Ruled Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--surface-container-lowest);
+      border-bottom: 1px solid rgba(218, 220, 224, 0.6);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .topbar-inner {
+      max-width: 64rem;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-link {
+      height: 36px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-wordmark {
+      height: 80px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      margin-left: -8px;
+      display: block;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-full);
+      background-color: var(--success-container);
+      color: var(--on-success-container);
+      font-family: var(--font-body);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.3px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-badge .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    /* Main Centered App Launcher */
+    .main-launcher {
+      flex: 1;
+      width: 100%;
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xl);
+    }
+
+    .launcher-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .headline-lg {
+      font-family: var(--font-headline);
+      font-size: 28px;
+      line-height: 36px;
+      letter-spacing: -0.25px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .body-lg {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scalable 3-Column App Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .apps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .app-tile {
+      height: 100%;
+      background-color: var(--surface-container-lowest);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(218, 220, 224, 0.7);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xl);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color var(--ease-state), background-color var(--ease-state);
+    }
+
+    .app-tile:hover {
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+
+    .app-tile:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .tile-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .tile-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tile-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+
+    .tile-icon .material-symbols-outlined {
+      font-size: 24px;
+    }
+
+    .tile-icon-img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: block;
+    }
+
+    .tile-icon-secondary {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .tile-icon-primary {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tile-icon-success {
+      background-color: var(--success-container);
+      color: var(--on-success-container);
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-full);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .version-pill-primary {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tile-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .headline-md {
+      font-family: var(--font-headline);
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: -0.15px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .body-md {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      text-wrap: pretty;
+    }
+
+    .tile-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(218, 220, 224, 0.5);
+    }
+
+    .label-lg {
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .tile-arrow {
+      font-size: 20px;
+      color: var(--primary);
+      transition: transform var(--ease-state);
+    }
+
+    .app-tile:hover .tile-arrow {
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 480px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+      .status-badge {
+        padding: 4px 10px;
+        font-size: 11px;
+      }
+      .main-launcher {
+        padding: 32px 16px;
+      }
+      .app-tile {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Minimal Sticky Hairline-Ruled Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-link" aria-label="przemokoduje — Strona główna">
+          <img src="/przemokoduje-wordmark.jpg" alt="przemokoduje" class="brand-wordmark" />
+        </a>
+
+        <span role="status" class="status-badge">
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          <span>Wszystkie systemy aktywne</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Centered App Launcher -->
+    <main class="main-launcher">
+
+      <div class="launcher-header">
+        <h1 class="headline-lg">Aplikacje</h1>
+        <p class="body-lg">Wybierz narzędzie, aby rozpocząć pracę.</p>
+      </div>
+
+      <!-- Scalable 3-Column App Grid -->
+      <section aria-label="Lista aplikacji" class="apps-grid">
+
+        <!-- Tile 1: Speakling -->
+        <a href="/speakling" class="app-tile btn-speakling">
+          <div class="tile-top">
+            <div class="tile-meta">
+              <span class="tile-icon tile-icon-secondary">
+                <img src="/favicon.png" alt="Speakling" class="tile-icon-img" />
+              </span>
+              <span class="version-pill">v1.4</span>
+            </div>
+
+            <div class="tile-copy">
+              <h2 class="headline-md">Speakling</h2>
+              <p class="body-md">Trener języka angielskiego AI</p>
+            </div>
+          </div>
+
+          <div class="tile-footer">
+            <span class="label-lg">Otwórz</span>
+            <span class="material-symbols-outlined tile-arrow" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Tile 2: KeepGoals -->
+        <a href="/keepgoals/" class="app-tile">
+          <div class="tile-top">
+            <div class="tile-meta">
+              <span class="tile-icon tile-icon-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" width="26" height="24" fill="#0B0D11" aria-hidden="true">
+                  <path d="M25.4 0H87.3L63.5 30.9H100L52.1 91.5V63.3H17.5L39.5 32.4H0L25.4 0Z" />
+                </svg>
+              </span>
+              <span class="version-pill version-pill-primary">v2.0</span>
+            </div>
+
+            <div class="tile-copy">
+              <h2 class="headline-md">KeepGoals</h2>
+              <p class="body-md">Notatki z przeglądów, cele i projekty</p>
+            </div>
+          </div>
+
+          <div class="tile-footer">
+            <span class="label-lg">Otwórz</span>
+            <span class="material-symbols-outlined tile-arrow" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Tile 3: AgentOS -->
+        <a href="https://agent.przemokoduje.com" class="app-tile">
+          <div class="tile-top">
+            <div class="tile-meta">
+              <span class="tile-icon tile-icon-success">
+                <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+              </span>
+              <span class="version-pill">v1.0</span>
+            </div>
+
+            <div class="tile-copy">
+              <h2 class="headline-md">AgentOS</h2>
+              <p class="body-md">Platforma AI &amp; CRM dla nieruchomości</p>
+            </div>
+          </div>
+
+          <div class="tile-footer">
+            <span class="label-lg">Otwórz</span>
+            <span class="material-symbols-outlined tile-arrow" aria-hidden="true">arrow_forward</span>
+          </div>
+        </a>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      var isPhoneDevice = /Mobi|Android.*Mobile|iPhone|iPod/i.test(navigator.userAgent) ||
+                          (window.screen && Math.min(window.screen.width, window.screen.height) <= 500);
+      var isMobileViewport = window.innerWidth < 768;
+
+      if (isPhoneDevice || isMobileViewport) {
+        var speaklingBtn = document.querySelector('.btn-speakling');
+        if (speaklingBtn) {
+          speaklingBtn.setAttribute('href', '/speakling/mobile/');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
