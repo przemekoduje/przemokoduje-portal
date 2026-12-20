@@ -326,6 +326,86 @@
       transform: translateX(4px);
     }
 
+    /* Coming Soon / Disabled App Tile */
+    .app-tile-coming-soon {
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      user-select: none;
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+      background-color: var(--surface-container-low);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.88),
+        rgba(255, 255, 255, 0.88) 12px,
+        rgba(241, 244, 250, 0.72) 12px,
+        rgba(241, 244, 250, 0.72) 24px
+      );
+    }
+
+    .app-tile-coming-soon:hover {
+      border-color: rgba(148, 163, 184, 0.55);
+      background-color: var(--surface-container-low);
+    }
+
+    .app-tile-coming-soon .tile-icon,
+    .app-tile-coming-soon .tile-copy {
+      opacity: 0.68;
+    }
+
+    .coming-soon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #FEF3C7 0%, #E0E7FF 100%);
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      color: #3730A3;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .coming-soon-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #4F46E5;
+      box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.5);
+      animation: pk-pulse-dot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pk-pulse-dot {
+      0%, 100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45);
+      }
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 5px rgba(79, 70, 229, 0);
+      }
+    }
+
+    .tile-footer-muted {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-md);
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      color: #64748B;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .tile-footer-muted .material-symbols-outlined {
+      font-size: 18px;
+      color: #94A3B8;
+    }
+
     @media (max-width: 480px) {
       .topbar {
         padding: 12px 16px;
@@ -487,8 +567,8 @@
           </div>
         </a>
 
-        <!-- Tile 3: AgentOS -->
-        <a href="https://agent.przemokoduje.com" class="app-tile">
+        <!-- Tile 3: AgentOS (Coming Soon / Inactive) -->
+        <div class="app-tile app-tile-coming-soon" role="article" aria-disabled="true" aria-label="AgentOS — Niebawem">
           <div class="tile-top">
             <div class="tile-meta">
               <span class="tile-icon">
@@ -497,7 +577,10 @@
                   <text x="28" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="20" letter-spacing="-0.6">OS</text>
                 </svg>
               </span>
-              <span class="version-pill">v1.0</span>
+              <span class="coming-soon-pill">
+                <span class="coming-soon-dot" aria-hidden="true"></span>
+                <span>Niebawem</span>
+              </span>
             </div>
 
             <div class="tile-copy">
@@ -506,11 +589,11 @@
             </div>
           </div>
 
-          <div class="tile-footer">
-            <span class="label-lg">Poznaj aplikację</span>
-            <span class="material-symbols-outlined tile-arrow" aria-hidden="true">arrow_forward</span>
+          <div class="tile-footer-muted">
+            <span>Premiera wkrótce</span>
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
           </div>
-        </a>
+        </div>
 
       </section>
 
