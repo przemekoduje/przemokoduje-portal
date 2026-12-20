@@ -238,10 +238,9 @@
     .tile-icon {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-md);
+      justify-content: flex-start;
+      height: 36px;
+      background-color: transparent;
       flex-shrink: 0;
     }
 
@@ -250,26 +249,11 @@
     }
 
     .tile-icon-img {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
       mix-blend-mode: multiply;
       display: block;
-    }
-
-    .tile-icon-secondary {
-      background-color: var(--secondary-container);
-      color: var(--on-secondary-container);
-    }
-
-    .tile-icon-primary {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .tile-icon-success {
-      background-color: var(--success-container);
-      color: var(--on-success-container);
     }
 
     .version-pill {
@@ -391,7 +375,7 @@
         <a href="/speakling" class="app-tile btn-speakling">
           <div class="tile-top">
             <div class="tile-meta">
-              <span class="tile-icon tile-icon-secondary">
+              <span class="tile-icon">
                 <img src="/favicon.png" alt="Speakling" class="tile-icon-img" />
               </span>
               <span class="version-pill">v1.4</span>
@@ -413,8 +397,8 @@
         <a href="/keepgoals/" class="app-tile">
           <div class="tile-top">
             <div class="tile-meta">
-              <span class="tile-icon tile-icon-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" width="26" height="24" fill="#0B0D11" aria-hidden="true">
+              <span class="tile-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" width="30" height="28" fill="#0B0D11" aria-hidden="true">
                   <path d="M25.4 0H87.3L63.5 30.9H100L52.1 91.5V63.3H17.5L39.5 32.4H0L25.4 0Z" />
                 </svg>
               </span>
@@ -437,8 +421,8 @@
         <a href="https://agent.przemokoduje.com" class="app-tile">
           <div class="tile-top">
             <div class="tile-meta">
-              <span class="tile-icon tile-icon-success">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" width="32" height="21" fill="none" aria-hidden="true">
+              <span class="tile-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" width="40" height="26" fill="none" aria-hidden="true">
                   <rect width="56" height="36" rx="10" fill="#0B0D11" />
                   <text x="28" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="'Red Hat Display', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="20" letter-spacing="-0.6">OS</text>
                 </svg>
