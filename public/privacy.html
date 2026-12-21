@@ -5,6 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Polityka Prywatności (Privacy Policy) — przemokoduje.com</title>
   <meta name="description" content="Polityka prywatności ekosystemu aplikacji przemokoduje.com: Speakling, KeepGoals oraz AgentOS." />
+  <!-- Google Consent Mode v2 + Google Tag Manager (GTM-WTVVCPG3) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var consent = null;
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)pk_cookie_consent=(all|essential)/);
+        if (m) consent = m[1];
+      } catch (e) {}
+      if (!consent) {
+        try {
+          var ls = window.localStorage && localStorage.getItem('przemokoduje_cookie_consent_v2');
+          if (ls === 'all' || ls === 'essential') consent = ls;
+        } catch (e) {}
+      }
+      var granted = consent === 'all' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        analytics_storage: granted,
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', app_name: 'portal' });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTVVCPG3"></script>
   <link rel="icon" type="image/png" href="/przemokoduje-favicon.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -208,10 +238,9 @@
         Nie sprzedajemy danych osobowych podmiotom trzecim ani nie wykorzystujemy ich do zewnętrznego profilowania reklamowego.
       </p>
 
-      <h2 id="cookies">5. Pliki cookies i pamięć przeglądarki / Cookies &amp; Browser Storage</h2>
+      <h2 id="cookies">5. Pliki cookies, analityka Google i pamięć przeglądarki / Cookies &amp; Analytics</h2>
       <p>
-        Ekosystem <strong>przemokoduje.com</strong> korzysta obecnie wyłącznie z <strong>niezbędnych technicznych plików cookies oraz pamięci przeglądarki</strong> (<code>localStorage</code> / <code>IndexedDB</code>), wymaganych do prawidłowego działania logowania, utrzymania sesji, płatności i podstawowych ustawień interfejsu.
-        Nie uruchamiamy zewnętrznych trackerów reklamowych ani skryptów profilujących.
+        Ekosystem <strong>przemokoduje.com</strong> korzysta z <strong>niezbędnych technicznych plików cookies oraz pamięci przeglądarki</strong> (<code>localStorage</code> / <code>IndexedDB</code>), wymaganych do prawidłowego działania logowania, sesji i płatności, a także — <strong>wyłącznie za Twoją zgodą (Google Consent Mode v2)</strong> — z narzędzi pomiaru ruchu <strong>Google Tag Manager / Google Analytics 4</strong>.
       </p>
       <div class="table-wrap">
         <table>
@@ -226,9 +255,15 @@
           <tbody>
             <tr>
               <td><strong>Cały ekosystem</strong><br />(<code>.przemokoduje.com</code>)</td>
-              <td><code>pk_cookie_notice</code>, <code>localStorage</code></td>
-              <td>Zapamiętanie zamknięcia paska informacyjnego o cookies w całym ekosystemie</td>
+              <td><code>pk_cookie_consent</code>, <code>localStorage</code></td>
+              <td>Zapamiętanie wyboru zgody na pliki cookies (<code>all</code> / <code>essential</code>) w całym ekosystemie</td>
               <td>Techniczny (niezbędny)</td>
+            </tr>
+            <tr>
+              <td><strong>Google Tag Manager / Google Analytics 4</strong><br />(<code>GTM-WTVVCPG3</code>)</td>
+              <td><code>_ga</code>, <code>_ga_*</code> (Google Consent Mode v2)</td>
+              <td>Anonimowy pomiar ruchu, statystyki odwiedzin i ulepszanie funkcji aplikacji (aktywowane dopiero po kliknięciu „Akceptuj wszystkie”)</td>
+              <td>Analityczny (opcjonalny — za zgodą)</td>
             </tr>
             <tr>
               <td><strong>AgentOS</strong><br />(<code>agent.przemokoduje.com</code>)</td>
@@ -269,10 +304,71 @@
           </tbody>
         </table>
       </div>
+      <div class="highlight-box" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+        <div style="font-size:13.5px;color:var(--on-surface-variant);">
+          <strong>Zarządzanie zgodą:</strong> Możesz w każdej chwili zmienić lub wycofać swoją zgodę na analitykę Google.
+          <span id="pk-consent-status" style="display:block;font-size:12.5px;margin-top:4px;"></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="pk-privacy-essential" style="border:1px solid var(--outline-variant);background:#fff;color:var(--on-surface-variant);border-radius:9999px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;">Tylko niezbędne</button>
+          <button type="button" id="pk-privacy-all" style="border:none;background:var(--primary);color:#fff;border-radius:9999px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">Akceptuj analitykę</button>
+        </div>
+      </div>
       <p>
-        Możesz w dowolnym momencie ograniczyć lub usunąć pliki cookies i dane witryny w ustawieniach swojej przeglądarki (pamiętaj jednak, że zablokowanie niezbędnych cookies sesyjnych uniemożliwi zalogowanie).
-        Jeżeli w przyszłości wdrożymy opcjonalne narzędzia analityczne lub marketingowe, przed ich uruchomieniem wyświetlimy pełny panel zarządzania zgodami.
+        Możesz również w dowolnym momencie ograniczyć lub usunąć pliki cookies i dane witryny w ustawieniach swojej przeglądarki (pamiętaj jednak, że zablokowanie niezbędnych cookies sesyjnych uniemożliwi zalogowanie).
       </p>
+      <script>
+        (function() {
+          var statusEl = document.getElementById('pk-consent-status');
+          function readChoice() {
+            try {
+              var m = document.cookie.match(/(?:^|;\s*)pk_cookie_consent=(all|essential)/);
+              if (m) return m[1];
+            } catch (e) {}
+            try {
+              var ls = window.localStorage && localStorage.getItem('przemokoduje_cookie_consent_v2');
+              if (ls === 'all' || ls === 'essential') return ls;
+            } catch (e) {}
+            return null;
+          }
+          function renderStatus() {
+            if (!statusEl) return;
+            var c = readChoice();
+            statusEl.textContent = c === 'all'
+              ? 'Obecny wybór: Akceptuj wszystkie (analityka włączona).'
+              : c === 'essential'
+                ? 'Obecny wybór: Tylko niezbędne (analityka wyłączona).'
+                : 'Obecny wybór: Nie wybrano jeszcze (domyślnie analityka wyłączona).';
+          }
+          function saveChoice(choice) {
+            try {
+              var isProd = /(^|\.)przemokoduje\.com$/i.test(window.location.hostname);
+              var cookieStr = 'pk_cookie_consent=' + choice + '; Path=/; Max-Age=31536000; SameSite=Lax';
+              if (isProd) cookieStr += '; Domain=.przemokoduje.com; Secure';
+              document.cookie = cookieStr;
+            } catch (e) {}
+            try {
+              if (window.localStorage) localStorage.setItem('przemokoduje_cookie_consent_v2', choice);
+            } catch (e) {}
+            if (typeof window.gtag === 'function') {
+              window.gtag('consent', 'update', {
+                analytics_storage: choice === 'all' ? 'granted' : 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied'
+              });
+            }
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'cookie_consent_update', app_name: 'portal', consent_choice: choice });
+            renderStatus();
+          }
+          renderStatus();
+          var b1 = document.getElementById('pk-privacy-essential');
+          var b2 = document.getElementById('pk-privacy-all');
+          if (b1) b1.addEventListener('click', function() { saveChoice('essential'); });
+          if (b2) b2.addEventListener('click', function() { saveChoice('all'); });
+        })();
+      </script>
 
       <h2>6. Prawa użytkownika i usuwanie danych / Your Rights &amp; Data Deletion</h2>
       <div class="highlight-box">

@@ -5,6 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>przemokoduje — Aplikacje</title>
   <meta name="description" content="Ekosystem aplikacji AI od przemokoduje.com: Speakling, KeepGoals oraz AgentOS." />
+  <!-- Google Consent Mode v2 + Google Tag Manager (GTM-WTVVCPG3) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var consent = null;
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)pk_cookie_consent=(all|essential)/);
+        if (m) consent = m[1];
+      } catch (e) {}
+      if (!consent) {
+        try {
+          var ls = window.localStorage && localStorage.getItem('przemokoduje_cookie_consent_v2');
+          if (ls === 'all' || ls === 'essential') consent = ls;
+        } catch (e) {}
+      }
+      var granted = consent === 'all' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        analytics_storage: granted,
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', app_name: 'portal' });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTVVCPG3"></script>
   <link rel="icon" type="image/png" href="/przemokoduje-favicon.png?v=3" />
   <link rel="shortcut icon" type="image/png" href="/przemokoduje-favicon.png?v=3" />
   <link rel="apple-touch-icon" href="/przemokoduje-favicon.png?v=3" />
@@ -462,6 +492,33 @@
       text-decoration: underline;
     }
 
+    .cookie-notice-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cookie-notice-btn-secondary {
+      flex-shrink: 0;
+      border: 1px solid var(--outline-variant);
+      border-radius: 9999px;
+      background: var(--surface-container-lowest);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background-color var(--ease-state), border-color var(--ease-state), color var(--ease-state);
+    }
+
+    .cookie-notice-btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: #94A3B8;
+      color: var(--on-surface);
+    }
+
     .cookie-notice-btn {
       flex-shrink: 0;
       border: none;
@@ -480,20 +537,27 @@
       background: #004A99;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .cookie-notice {
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
         padding: 14px 16px;
       }
-      .cookie-notice-btn {
+      .cookie-notice-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .cookie-notice-btn,
+      .cookie-notice-btn-secondary {
         width: 100%;
       }
     }
   </style>
 </head>
 <body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTVVCPG3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="page-shell">
 
     <!-- Minimal Sticky Hairline-Ruled Top Bar -->
@@ -522,7 +586,7 @@
       <section aria-label="Lista aplikacji" class="apps-grid">
 
         <!-- Tile 1: Speakling -->
-        <a href="/speakling" class="app-tile btn-speakling">
+        <a href="/speakling" class="app-tile btn-speakling" data-track-app="speakling">
           <div class="tile-top">
             <div class="tile-meta">
               <span class="tile-icon">
@@ -544,7 +608,7 @@
         </a>
 
         <!-- Tile 2: KeepGoals -->
-        <a href="/keepgoals/" class="app-tile">
+        <a href="/keepgoals/" class="app-tile" data-track-app="keepgoals">
           <div class="tile-top">
             <div class="tile-meta">
               <span class="tile-icon">
@@ -600,19 +664,24 @@
       <footer style="margin-top: 40px; text-align: center; font-size: 12px; color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;">
         <a href="/privacy.html" style="color: inherit; text-decoration: none;">Polityka prywatności i cookies</a>
         <span aria-hidden="true">·</span>
+        <button type="button" id="pk-open-cookie-settings" style="background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer;">Ustawienia cookies</button>
+        <span aria-hidden="true">·</span>
         <a href="/data-deletion.html" style="color: inherit; text-decoration: none;">Usunięcie danych</a>
       </footer>
 
     </main>
   </div>
 
-  <!-- Discreet Cookie Notice -->
-  <aside id="pk-cookie-notice" class="cookie-notice" role="region" aria-label="Informacja o plikach cookies">
+  <!-- Cookie Consent Mode v2 Notice -->
+  <aside id="pk-cookie-notice" class="cookie-notice" role="region" aria-label="Ustawienia plików cookies">
     <div class="cookie-notice-text">
-      Korzystamy z niezbędnych plików cookies i pamięci przeglądarki (logowanie, sesja, płatności), aby aplikacje działały poprawnie.
+      Używamy niezbędnych cookies (logowanie, sesja) oraz opcjonalnej analityki Google (pomiar ruchu i ulepszanie aplikacji).
       <a href="/privacy.html#cookies">Polityka prywatności i cookies</a>
     </div>
-    <button type="button" id="pk-cookie-accept" class="cookie-notice-btn">Rozumiem</button>
+    <div class="cookie-notice-actions">
+      <button type="button" id="pk-cookie-essential" class="cookie-notice-btn-secondary">Tylko niezbędne</button>
+      <button type="button" id="pk-cookie-accept" class="cookie-notice-btn">Akceptuj wszystkie</button>
+    </div>
   </aside>
 
   <script>
@@ -639,6 +708,7 @@
           activeLink.id = 'agentos-tile';
           activeLink.href = 'https://agent.przemokoduje.com';
           activeLink.className = 'app-tile';
+          activeLink.setAttribute('data-track-app', 'agentos');
           activeLink.innerHTML =
             '<div class="tile-top">' +
               '<div class="tile-meta">' +
@@ -663,41 +733,86 @@
         }
       } catch (e) {}
 
-      // Shared discreet cookie notice across *.przemokoduje.com
+      // Track portal page_view & tile clicks via GTM dataLayer
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'page_view',
+        app_name: 'portal',
+        page_path: window.location.pathname || '/',
+        page_title: document.title,
+        page_location: window.location.href
+      });
+
+      document.addEventListener('click', function(e) {
+        var tile = e.target && e.target.closest ? e.target.closest('[data-track-app]') : null;
+        if (tile) {
+          window.dataLayer.push({
+            event: 'portal_app_click',
+            app_name: 'portal',
+            target_app: tile.getAttribute('data-track-app') || '',
+            target_url: tile.getAttribute('href') || ''
+          });
+        }
+      });
+
+      // Shared Consent Mode v2 notice across *.przemokoduje.com
       var noticeEl = document.getElementById('pk-cookie-notice');
       var acceptBtn = document.getElementById('pk-cookie-accept');
-      var storageKey = 'przemokoduje_cookie_notice_v1';
-      var cookieName = 'pk_cookie_notice';
+      var essentialBtn = document.getElementById('pk-cookie-essential');
+      var openSettingsBtn = document.getElementById('pk-open-cookie-settings');
+      var storageKey = 'przemokoduje_cookie_consent_v2';
+      var cookieName = 'pk_cookie_consent';
 
-      function hasAccepted() {
+      function getSavedConsent() {
         try {
-          if (document.cookie.indexOf(cookieName + '=1') !== -1) return true;
+          var m = document.cookie.match(/(?:^|;\s*)pk_cookie_consent=(all|essential)/);
+          if (m) return m[1];
         } catch (e) {}
         try {
-          if (window.localStorage && localStorage.getItem(storageKey) === 'accepted') return true;
+          var ls = window.localStorage && localStorage.getItem(storageKey);
+          if (ls === 'all' || ls === 'essential') return ls;
         } catch (e) {}
-        return false;
+        return null;
       }
 
-      function markAccepted() {
+      function applyConsent(choice) {
         try {
           var isProd = /(^|\.)przemokoduje\.com$/i.test(window.location.hostname);
-          var cookieStr = cookieName + '=1; Path=/; Max-Age=31536000; SameSite=Lax';
+          var cookieStr = cookieName + '=' + choice + '; Path=/; Max-Age=31536000; SameSite=Lax';
           if (isProd) cookieStr += '; Domain=.przemokoduje.com; Secure';
           document.cookie = cookieStr;
         } catch (e) {}
         try {
-          if (window.localStorage) localStorage.setItem(storageKey, 'accepted');
+          if (window.localStorage) localStorage.setItem(storageKey, choice);
         } catch (e) {}
+        if (typeof window.gtag === 'function') {
+          window.gtag('consent', 'update', {
+            analytics_storage: choice === 'all' ? 'granted' : 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+        }
+        window.dataLayer.push({
+          event: 'cookie_consent_update',
+          app_name: 'portal',
+          consent_choice: choice
+        });
+        if (noticeEl) noticeEl.classList.remove('is-visible');
       }
 
-      if (noticeEl && !hasAccepted()) {
+      if (noticeEl && !getSavedConsent()) {
         noticeEl.classList.add('is-visible');
       }
-      if (acceptBtn && noticeEl) {
-        acceptBtn.addEventListener('click', function() {
-          markAccepted();
-          noticeEl.classList.remove('is-visible');
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', function() { applyConsent('all'); });
+      }
+      if (essentialBtn) {
+        essentialBtn.addEventListener('click', function() { applyConsent('essential'); });
+      }
+      if (openSettingsBtn && noticeEl) {
+        openSettingsBtn.addEventListener('click', function() {
+          noticeEl.classList.add('is-visible');
         });
       }
     })();
