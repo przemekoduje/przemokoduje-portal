@@ -33,7 +33,10 @@
       });
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', app_name: 'portal' });
     })();
+    gtag('js', new Date());
+    gtag('config', 'G-CYMHM5EYVS', { send_page_view: false, cookie_domain: 'auto' });
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYMHM5EYVS"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTVVCPG3"></script>
   <link rel="icon" type="image/png" href="/przemokoduje-favicon.png?v=3" />
   <link rel="shortcut icon" type="image/png" href="/przemokoduje-favicon.png?v=3" />
@@ -733,11 +736,16 @@
         }
       } catch (e) {}
 
-      // Track portal page_view & tile clicks via GTM dataLayer
+      // Track portal page_view & tile clicks via GA4 (G-CYMHM5EYVS) + GTM dataLayer
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'page_view',
-        app_name: 'portal',
+      function sendAnalyticsEvent(name, params) {
+        var payload = Object.assign({ app_name: 'portal' }, params || {});
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, payload);
+        }
+        window.dataLayer.push(Object.assign({ event: name }, payload));
+      }
+      sendAnalyticsEvent('page_view', {
         page_path: window.location.pathname || '/',
         page_title: document.title,
         page_location: window.location.href
@@ -746,9 +754,7 @@
       document.addEventListener('click', function(e) {
         var tile = e.target && e.target.closest ? e.target.closest('[data-track-app]') : null;
         if (tile) {
-          window.dataLayer.push({
-            event: 'portal_app_click',
-            app_name: 'portal',
+          sendAnalyticsEvent('portal_app_click', {
             target_app: tile.getAttribute('data-track-app') || '',
             target_url: tile.getAttribute('href') || ''
           });
