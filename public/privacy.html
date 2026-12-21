@@ -5,11 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Polityka Prywatności (Privacy Policy) — przemokoduje.com</title>
   <meta name="description" content="Polityka prywatności ekosystemu aplikacji przemokoduje.com: Speakling, KeepGoals oraz AgentOS." />
-  <!-- Google Consent Mode v2 + Google Tag Manager (GTM-WTVVCPG3) -->
+  <!-- Google Consent Mode v2 + GA4 (G-CYMHM5EYVS) + GTM (GTM-WTVVCPG3) with Internal Traffic Exclusion -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
     (function() {
+      var host = window.location.hostname || '';
+      var isInternal = /^(localhost|127\.0\.0\.1)$/i.test(host);
+      try {
+        if (/(?:^|;\s*)pk_internal_user=1(?:;|$)/.test(document.cookie)) isInternal = true;
+        if (/(?:^|;\s*)pk_admin_ui=1(?:;|$)/.test(document.cookie)) isInternal = true;
+        if (window.localStorage && localStorage.getItem('przemokoduje_internal_user') === '1') isInternal = true;
+      } catch (e) {}
+      window.__PK_INTERNAL_USER__ = isInternal;
+      if (isInternal) {
+        window['ga-disable-G-CYMHM5EYVS'] = true;
+        return;
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
       var consent = null;
       try {
         var m = document.cookie.match(/(?:^|;\s*)pk_cookie_consent=(all|essential)/);
@@ -22,7 +34,7 @@
         } catch (e) {}
       }
       var granted = consent === 'all' ? 'granted' : 'denied';
-      gtag('consent', 'default', {
+      window.gtag('consent', 'default', {
         analytics_storage: granted,
         ad_storage: 'denied',
         ad_user_data: 'denied',
@@ -32,12 +44,18 @@
         wait_for_update: 500
       });
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js', app_name: 'portal' });
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-CYMHM5EYVS', { cookie_domain: 'auto' });
+      var s1 = document.createElement('script');
+      s1.async = true;
+      s1.src = 'https://www.googletagmanager.com/gtag/js?id=G-CYMHM5EYVS';
+      document.head.appendChild(s1);
+      var s2 = document.createElement('script');
+      s2.async = true;
+      s2.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WTVVCPG3';
+      document.head.appendChild(s2);
     })();
-    gtag('js', new Date());
-    gtag('config', 'G-CYMHM5EYVS', { cookie_domain: 'auto' });
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CYMHM5EYVS"></script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTVVCPG3"></script>
   <link rel="icon" type="image/png" href="/przemokoduje-favicon.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
