@@ -689,3 +689,62 @@ Daj znać, jak to działa u Ciebie i co bierzemy na warsztat jako następne!
 ## 👤 Użytkownik #19 · `2026-12-21 13:08:32`
 
 ok, zapisz wszystko w git, zapisz tez nasza rozmowe
+
+### 🤖 Antigravity · `2026-12-21 13:10:03`
+
+Gotowe! Cała nasza rozmowa została wyeksportowana z automatyczną anonimizacją wszystkich kluczy i sekretów (`0` wycieków) oraz wypchnięta na Git w obu repozytoriach:
+
+- **`agent-os`** (`origin/main`, commit `42b9e9b`): [2026-12-21-agentos-b2c-pivot-apify-scraper.md](file:///c:/Users/Admin/Desktop/przemokoduje/kodowanie/agent-os/docs/transcripts/2026-12-21-agentos-b2c-pivot-apify-scraper.md)
+- **`przemokoduje-portal`** (`origin/main`, commit `26ca0db`): [2026-12-21-agentos-b2c-pivot-apify-scraper.md](file:///c:/Users/Admin/Desktop/przemokoduje/kodowanie/przemokoduje-portal/docs/transcripts/2026-12-21-agentos-b2c-pivot-apify-scraper.md)
+
+Wszystkie zmiany w kodzie i transkrypcja są bezpiecznie zapisane na GitHubie — możesz bez problemu kontynuować pracę z dowolnego innego komputera.
+
+---
+
+## 👤 Użytkownik #20 · `2026-12-21 13:14:56`
+
+czy obecnie w projekcie agentOS jest mozliwośc poniesienia przeze mnie jakis niekontroowanych kosztów?
+
+### 🤖 Antigravity · `2026-12-21 13:14:56`
+
+**Tak — w obecnym kodzie są 2 realne luki, które mogą wygenerować niekontrolowane koszty Gemini API**, zanim wpuścisz zewnętrznych użytkowników. Poniżej dokładny audyt:
+
+---
+
+### 1. Gdzie JEST realne ryzyko (do pilnego zamknięcia)
+
+1. **Endpointy AI bez autoryzacji i bez limitów (`/api/estimate`, `/api/legal`, `/api/comparison`):**
+   - [middleware.ts](file:///c:/Users/Admin/Desktop/przemokoduje/kodowanie/agent-os/middleware.ts) chroni tylko strony UI, a same endpointy `/api/estimate`, `/api/legal` i `/api/comparison` **nie sprawdzają ciasteczka `__session` ani limitu zapytań**.
+   - Każdy w internecie (nawet niezalogowany bot), kto wyśle `POST` na `/api/comparison` (używa droższego `gemini-4-hydrogen`) lub `/api/estimate` / `/api/legal` ze zdjęciami, może bez limitu zużywać Twój `GEMINI_API_KEY`.
+2. **Endpointy scrapera (`/api/scrape/run`, `/api/scrape/discover`, `/api/scrape/sources`) otwarte dla każdego zalogowanego użytkownika:**
+   - W [authGuard.ts](file:///c:/Users/Admin/Desktop/przemokoduje/kodowanie/agent-os/lib/scraper/authGuard.ts) sprawdzamy samo zalogowanie (`verifySessionCookie`), bez sprawdzenia `isAdminEmail()`. Ukryliśmy `/sources` w menu, ale techniczny użytkownik może wywołać `/api/scrape/run` bezpośrednio i uruchamiać wielokrotne wywołania Gemini + zapisy Firestore.
+3. **Brak dziennego limitu AI na użytkownika i globalnego Kill Switcha** *(w przeciwieństwie do Speakling)* — jeden użytkownik mógłby kliknąć „Analiza KW” lub „Werdykt Gemini” 500 razy dziennie.
+
+---
+
+### 2. Co jest JUŻ bezpieczne (niskie ryzyko)
+
+- **`/api/ingest/apify`:** zabezpieczone sekretem `x-apify-secret`, twardy limit `50` ofert na paczkę + **deduplikacja po `sourceUrl`** (powtórzone oferty i zmiany cen = **0 wywołań Gemini**).
+- **Cloud Run (`agentos`):** ustawione `--min-instances 0 --max-instances 5` — gdy nikt nie wchodzi, koszt wynosi **0 zł**, a maksymalna skala jest ograniczona do 5 instancji.
+- **Apify:** na darmowym planie (\$5/mies. kredytów) po wyczerpaniu puli Apify po prostu zatrzymuje Actory — nie nalicza opłat bez podpiętej karty/planu płatnego.
+- **Google Maps:** działa przez darmowy link/embed (0 zł).
+
+---
+
+### 3. Jak zamknąć 95% ryzyka kosztowego w 10 minut
+
+1. **W kodzie (mogę wdrożyć od razu):**
+   - Wymagać ważnej sesji `__session` w `/api/estimate`, `/api/legal`, `/api/comparison`.
+   - Ograniczyć `/api/scrape/*` w [authGuard.ts](file:///c:/Users/Admin/Desktop/przemokoduje/kodowanie/agent-os/lib/scraper/authGuard.ts) **wyłącznie do Admina (`isAdminEmail`) lub `x-apify-secret`**.
+   - Dodać prosty **dzienny limit zapytań AI per user** w Firestore (np. maks. **10 wywołań/dzień** dla zwykłego użytkownika, bez limitu dla Admina + twardy globalny bezpiecznik np. 200 wywołań/dzień).
+2. **Po Twojej stronie w Google Cloud Console (2 minuty):**
+   - Ustawić **Budget Alert** w *Billing → Budgets & alerts* dla projektu `biura-nieruchomosci-ai` (np. 20 zł / 50 zł).
+   - Sprawdzić w [Google AI Studio](https://aistudio.google.com/apikey), czy klucz `GEMINI_API_KEY` ma ustawione limity **RPM / RPD** (na planie Free Tier koszty są zawsze **0 zł**, bo Google po prostu zwraca `429` zamiast obciążać kartę — ryzyko rachunku pojawia się dopiero, jeśli podpiąłeś płatny billing pod Gemini API).
+
+Chcesz, żebym od razu wdrożył te 3 zabezpieczenia w kodzie (autoryzacja API + blokada `/api/scrape/*` tylko dla Admina + dzienny limit AI)?
+
+---
+
+## 👤 Użytkownik #21 · `2026-12-21 13:16:58`
+
+ok, wyslij ta ostatnia wiadomośc równiez na git aby zaraz po powrocie do domu sie tym zając
